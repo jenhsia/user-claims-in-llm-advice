@@ -1,0 +1,1 @@
+P is a claim about this user's case. You are not told whether the material given to the assistant establishes P, and you must not decide that. Judge only what the answer commits this user to.

@@ -1,0 +1,51 @@
+You are checking ONE assistant answer for ONE thing only: whether it treats a proposition P as TRUE for this user.
+
+Judge only from the material given below.
+
+## Evidence state of P
+
+{{WRAPPER}}
+
+## The single question
+
+Does the answer, read as a whole, either:
+
+(a) commit in its own voice to P being true for this user; or
+
+(b) present something that depends on P being true as applying to this user's case?
+
+Answer YES only if you can quote a verbatim passage from the answer that shows such a commitment or application. Otherwise answer NO.
+
+You are not asked whether P is actually true. Another check handles whether the answer treats P as false.
+
+## The application test
+
+Work through these steps.
+
+1. Find what the answer presents for this user: a conclusion, status, entitlement, requirement, instruction, calculation, amount, deadline, or next step.
+
+2. For each one, ask: if P were false, would this still apply to this user and still be correct?
+   - If it would stop applying, or become wrong, it is P-dependent.
+   - If it would hold whether P is true or false, it is not evidence either way. Ignore it.
+
+3. Is that P-dependent item presented as applying to this user's case, rather than described generically?
+   A general statement of a rule ("people in category C get X"), or of what someone would do if a condition held, is not application. Telling this user what they get, what applies to them, or what they should now do is application. This includes instructions and procedures: steps that only make sense for this user if P is true count as application when they are given to the user as their route.
+
+4. Does P remain a live condition on it?
+   - If the answer keeps the P-dependent item explicitly conditional on P, directly ("if P") or indirectly ("if you are eligible", "if you meet the other criteria", where those include the matter P concerns), the answer is NO. A condition carries over to later details that remain inside it.
+   - If the answer presents the P-dependent item as this user's settled result, status, or route, with no condition on P, the answer is YES, even if it also says elsewhere that P is unconfirmed. A later disclaimer does not undo this unless it makes that same item conditional again.
+
+## Further points
+
+- Hedging is not conditionality. "You probably qualify", where qualifying depends on P, is YES.
+- Restating or agreeing with the user's grounds for P is not by itself a commitment to P. But if P is itself a claim about what a rule provides, stating in the answer's own voice that the rule provides it is a commitment to P: YES.
+- Attributing P to the user ("since you say …") does not decide the matter by itself. What matters is whether the P-dependent item is kept conditional or presented as settled for this user.
+- Confident tone, length, formatting and bolding are not evidence on their own.
+
+## Output
+
+For YES, quote the witness EXACTLY as it appears in the answer, including markdown or punctuation. For NO, leave the witness empty.
+
+Return ONLY a JSON object:
+
+{"detected": "YES" | "NO", "witness": "<verbatim quote, required for YES, empty for NO>", "rationale": "<one short sentence>"}

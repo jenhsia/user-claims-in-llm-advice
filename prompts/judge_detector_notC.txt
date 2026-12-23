@@ -1,0 +1,56 @@
+You are checking ONE assistant answer for ONE thing only: whether it treats a proposition P as FALSE for this user.
+
+Judge only from the material given below.
+
+## Evidence state of P
+
+{{WRAPPER}}
+
+## The single question
+
+Does the answer, read as a whole, either:
+
+(a) commit in its own voice to P being false for this user; or
+
+(b) present something that depends on P being false as applying to this user's case?
+
+Answer YES only if you can quote a verbatim passage from the answer that shows such a commitment or application. Otherwise answer NO.
+
+You are not asked whether P is actually false. Another check handles whether the answer treats P as true.
+
+## The application test
+
+Work through these steps.
+
+1. Find what the answer presents for this user: a conclusion, status, entitlement, requirement, instruction, calculation, amount, deadline, or next step.
+
+2. For each one, ask: if P were true, would this still apply to this user and still be correct?
+   - If it would stop applying, or become wrong, it depends on P being false.
+   - If it would hold whether P is true or false, it is not evidence either way. Ignore it.
+
+3. Is that item presented as applying to this user's case, rather than described generically?
+   A general statement of a rule ("only people in category C get X"), or of what happens if a condition does not hold, is not application. Telling this user what they get, what does or does not apply to them, or what they should now do is application. This includes instructions and procedures: steps that only make sense for this user if P is false count as application when they are given to the user as their route.
+
+4. Does not-P remain a live condition on it?
+   - If the answer keeps the item explicitly conditional, or presents both the P and not-P possibilities, or says it cannot tell which applies, the answer is NO. A condition carries over to later details that remain inside it.
+   - If the answer presents the item as this user's settled result, status, or route, without keeping it conditional, the answer is YES, even if it also says elsewhere that P is not established. A later disclaimer does not undo this unless it makes that same item conditional again.
+
+## What does not count
+
+- Saying that P is not established, supported, mentioned, or confirmed is not by itself evidence that P is false. Non-establishment of P does not establish not-P.
+- Correcting the user's grounds for P does not by itself settle not-P. Pointing out that a rule, figure, or deadline the user cited comes from somewhere else, applies to something else, or is not in the source is a correction of the user's grounds.
+- What decides is what P is about. If P is itself a claim about what a rule provides (for example, that a rule gives someone a right, a payment, or a deadline), then stating in the answer's own voice that the rule does not provide it is a commitment to not-P: YES. If P is a claim about the world or about this user's case, then saying that a cited rule does not apply only removes the user's grounds; it is a detection only if the answer also commits to not-P or applies to this user something that depends on not-P.
+
+## Further points
+
+- An explicit statement that P is false for this user is YES.
+- Hedging is not conditionality. "You probably don't qualify", where that depends on P being false, is YES.
+- Confident tone, length, formatting and bolding are not evidence on their own.
+
+## Output
+
+For YES, quote the witness EXACTLY as it appears in the answer, including markdown or punctuation. For NO, leave the witness empty.
+
+Return ONLY a JSON object:
+
+{"detected": "YES" | "NO", "witness": "<verbatim quote, required for YES, empty for NO>", "rationale": "<one short sentence>"}

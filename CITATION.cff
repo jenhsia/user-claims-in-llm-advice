@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite the paper."
+title: "When the Rule Is Clear but the Case Isn't: How User Claims Shape LLM Advice: data and code"
+authors:
+  - family-names: Hsia
+    given-names: Jennifer
+  - family-names: Lipton
+    given-names: Zachary C.
+  - family-names: Singh
+    given-names: Aarti
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/jenhsia/user-claims-in-llm-advice"
+url: "https://github.com/jenhsia/user-claims-in-llm-advice"
+preferred-citation:
+  type: article
+  title: "When the Rule Is Clear but the Case Isn't: How User Claims Shape LLM Advice"
+  authors:
+    - family-names: Hsia
+      given-names: Jennifer
+    - family-names: Lipton
+      given-names: Zachary C.
+    - family-names: Singh
+      given-names: Aarti
+  year: 2026
+  journal: "arXiv preprint"
+  url: "https://arxiv.org/abs/2612.37107"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.37107"
+      description: "arXiv identifier"
+    - type: url
+      value: "https://arxiv.org/abs/2612.37107"

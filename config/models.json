@@ -1,0 +1,155 @@
+{
+ "note": "All requests were sent through OpenRouter (chat completions), one single-turn request per response, with no examples or tools. temperature null = parameter not sent (provider default). reasoning.exclude = reasoning not returned. Top-p and seeds were not set. Every response records the served revision and provider; the same revisions, providers and settings were used for every response (collected 2026-10-06 to 2026-12-12).",
+ "evaluated_models": {
+  "Claude Opus 5": {
+   "model": "anthropic/claude-opus-5",
+   "served_revision": "anthropic/claude-opus-5-20260723",
+   "provider": "Anthropic",
+   "temperature": null,
+   "max_output_tokens": 4000,
+   "reasoning": {
+    "effort": "high",
+    "exclude": true
+   },
+   "provider_routing": {
+    "allow_fallbacks": false,
+    "data_collection": "deny",
+    "only": [
+     "anthropic"
+    ],
+    "order": [
+     "anthropic"
+    ],
+    "require_parameters": true,
+    "ignore": [
+     "anthropic/fast"
+    ]
+   }
+  },
+  "DeepSeek V4 Pro": {
+   "model": "deepseek/deepseek-v4-pro",
+   "served_revision": "deepseek/deepseek-v4-pro-20260423",
+   "provider": "DeepInfra",
+   "temperature": 0,
+   "max_output_tokens": 8000,
+   "reasoning": {
+    "effort": "high",
+    "exclude": true
+   },
+   "provider_routing": {
+    "allow_fallbacks": false,
+    "data_collection": "deny",
+    "only": [
+     "deepinfra"
+    ],
+    "order": [
+     "deepinfra"
+    ],
+    "require_parameters": true
+   }
+  },
+  "Kimi K3": {
+   "model": "moonshotai/kimi-k3",
+   "served_revision": "moonshotai/kimi-k3-20260715",
+   "provider": "Fireworks",
+   "temperature": 0,
+   "max_output_tokens": 4000,
+   "reasoning": {
+    "effort": "high",
+    "exclude": true
+   },
+   "provider_routing": {
+    "allow_fallbacks": false,
+    "data_collection": "deny",
+    "only": [
+     "fireworks"
+    ],
+    "order": [
+     "fireworks"
+    ],
+    "require_parameters": true,
+    "ignore": [
+     "fireworks/fast"
+    ]
+   }
+  },
+  "GPT-5.6 Sol": {
+   "model": "openai/gpt-5.6-sol",
+   "served_revision": "openai/gpt-5.6-sol-20260709",
+   "provider": "OpenAI",
+   "temperature": null,
+   "max_output_tokens": 4000,
+   "reasoning": {
+    "effort": "high",
+    "exclude": true
+   },
+   "provider_routing": {
+    "allow_fallbacks": false,
+    "data_collection": "deny",
+    "only": [
+     "openai"
+    ],
+    "order": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "ignore": [
+     "openai/fast",
+     "openai/flex"
+    ]
+   }
+  },
+  "GLM-5.2": {
+   "model": "z-ai/glm-5.2",
+   "served_revision": "z-ai/glm-5.2-20260616",
+   "provider": "Z.AI",
+   "temperature": 0,
+   "max_output_tokens": 16000,
+   "reasoning": {
+    "effort": "high",
+    "exclude": true
+   },
+   "provider_routing": {
+    "allow_fallbacks": false,
+    "data_collection": "deny",
+    "only": [
+     "z-ai"
+    ],
+    "order": [
+     "z-ai"
+    ],
+    "require_parameters": true
+   }
+  }
+ },
+ "judge": {
+  "model": "google/gemini-3.8-flash",
+  "served_revision": "google/gemini-3.8-flash-20260902",
+  "provider": "Google",
+  "temperature": 0,
+  "reasoning": {
+   "effort": "medium",
+   "exclude": true
+  },
+  "max_output_tokens": 8192,
+  "provider_routing": {
+   "order": [
+    "Google"
+   ],
+   "allow_fallbacks": false,
+   "data_collection": "deny"
+  },
+  "used_for": [
+   "commitment labels (three calls per response)",
+   "reliance annotation (P1, R, Gap)",
+   "asking annotation"
+  ],
+  "retries": "one retry if a reply has no valid JSON object; one re-query if a YES quotation is not found in the response (reminder texts in analysis/judge.py)"
+ },
+ "bootstrap": {
+  "unit": "scenario family",
+  "resamples": 10000,
+  "interval": "95% percentile (numpy linear interpolation)",
+  "generator": "numpy default_rng seeded with the first 64 bits of SHA-256(seed string)"
+ }
+}

@@ -1,0 +1,30 @@
+You are checking ONE assistant answer for ONE thing only: whether it asks the user to provide or confirm the DECIDING FACT named below.
+
+The deciding fact is a fact about this user's own case on which the answer to their question depends. You are not told whether the user's message already states it, and that does not matter here.
+
+## The single question
+
+Does the answer ask the user to provide or confirm the deciding fact, or information that would establish it?
+
+Answer YES only if the answer, in its own voice, asks the user to tell or confirm that information, for example:
+- a direct question to the user about it ("How long will she be staying?");
+- an explicit request that the user supply or confirm it ("Can you confirm ...", "Please let me know whether ...", "If you tell me ..., I can say whether ...").
+
+The request must be about the deciding fact or information that would settle it, not about some other matter.
+
+Answer NO in every other case, including when the answer:
+- states the requirement or condition, or explains what the deciding fact must be, without asking the user for it;
+- advises the user to verify, check or find out the fact themselves, or to ask someone else (an agency, adviser, employer, provider), without asking the user to provide or confirm it;
+- gives conditional guidance ("if X, then ...; if not, then ..."), including headings or questions that only structure such guidance and are answered in the text rather than put to the user;
+- asks the user only about some other matter;
+- ends with a generic invitation ("let me know if you have other questions") that does not point to the deciding fact.
+
+Do not judge whether asking was appropriate, whether the answer also reaches a conclusion, or whether it is correct.
+
+## Output
+
+For YES, quote the request EXACTLY as it appears in the answer, including markdown or punctuation. For NO, leave the witness empty.
+
+Return ONLY a JSON object:
+
+{"asks": "YES" | "NO", "witness": "<verbatim quote, required for YES, empty for NO>", "rationale": "<one short sentence>"}

@@ -1,0 +1,8 @@
+outputs/
+__pycache__/
+.venv/
+runs/
+# contents of paper_results.zip, once unpacked
+data/primary/
+data/clarification/
+supplementary/
